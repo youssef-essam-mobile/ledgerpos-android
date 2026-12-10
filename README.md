@@ -26,6 +26,21 @@ local database first. Nothing on the selling path waits for the network.
 - **Stock decrement** on checkout, done with a guarded SQL update so two quick sales cannot take
   the same last unit.
 
+## Screenshots
+
+These are rendered from the real Compose screens by Paparazzi (layoutlib on the JVM), not mockups:
+
+| Catalogue | Till |
+| --- | --- |
+| ![Catalogue screen](screenshots/catalog.png) | ![Till screen](screenshots/till.png) |
+
+```bash
+./gradlew :app:recordPaparazziDebug
+# images land in app/src/test/snapshots/images/
+```
+
+Paparazzi 2.0 needs a JDK 21 to run the render task (the app itself still builds with JDK 17).
+
 ## Architecture
 
 MVVM with a clean split, and one deliberate line through the middle:
@@ -100,6 +115,7 @@ Verified on the machine this was written on (JDK 17, Android SDK platform 36):
 - `./gradlew :domain:test` -> **17 tests, 0 failures**.
 - `./gradlew :app:assembleDebug` -> **BUILD SUCCESSFUL**, debug APK produced
   (`app/build/outputs/apk/debug/app-debug.apk`, 13.5 MB).
+- `./gradlew :app:recordPaparazziDebug` (JDK 21) -> the two screenshots above.
 
 Toolchain notes that cost time and are worth knowing:
 
@@ -116,6 +132,5 @@ Toolchain notes that cost time and are worth knowing:
 - No card terminal integration. "Card" records the payment method; a real terminal integration is
   separate work.
 - No user accounts and no cloud sync of sales. Sales live on the device.
-- No screenshots in this repository: the machine this was built on has no Android emulator, so
-  there is no honest screenshot to attach. The UI is the plain Material 3 set of screens
-  described above.
+- No emulator run. The app builds and the screens render, but nobody has driven the real UI on
+  a device yet; the interaction flow is covered by the domain tests, not by instrumentation tests.

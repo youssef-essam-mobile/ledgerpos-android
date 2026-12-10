@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.hilt)
+    id("app.cash.paparazzi") version "2.0.0-alpha05"
 }
 
 android {
@@ -39,6 +40,10 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
     packaging {
@@ -83,6 +88,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.junit)
+    testImplementation("app.cash.paparazzi:paparazzi:2.0.0-alpha05")
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
 }
